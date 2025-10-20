@@ -198,10 +198,20 @@ class MarkdownConverter(object):
         return self.process_tag(soup, parent_tags=set())
 
     def process_element(self, node, parent_tags=None):
-        if isinstance(node, NavigableString):
-            return self.process_text(node, parent_tags=parent_tags)
+        """TODO: Implement this function"""
+        if parent_tags is None:
+            parent_tags = set()
+    
+        if isinstance(node, Tag):
+            return self.process_tag(node, parent_tags)
+        elif isinstance(node, (Comment, Doctype)):
+            # Comments and doctypes are ignored
+            return ''
+        elif isinstance(node, NavigableString):
+            return self.process_text(node, parent_tags)
         else:
-            return self.process_tag(node, parent_tags=parent_tags)
+            # Handle any other unexpected element types
+            return ''
 
     def process_tag(self, node, parent_tags=None):
         # For the top-level element, initialize the parent context with an empty set.
