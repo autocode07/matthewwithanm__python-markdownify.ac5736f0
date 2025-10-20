@@ -439,7 +439,7 @@ class MarkdownConverter(object):
             return '> ' + line_content if line_content else '>'
         text = re_line_with_content.sub(_indent_for_blockquote, text)
 
-        return '\n' + text + '\n\n'
+        return '\n' + '\n\n'
 
     def convert_br(self, el, text, parent_tags):
         if '_inline' in parent_tags:
