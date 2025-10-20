@@ -347,12 +347,8 @@ class MarkdownConverter(object):
 
     def get_conv_fn_cached(self, tag_name):
         """Given a tag name, return the conversion function using the cache."""
-        # If conversion function is not in cache, add it
-        if tag_name not in self.convert_fn_cache:
-            self.convert_fn_cache[tag_name] = self.get_conv_fn(tag_name)
-
-        # Return the cached entry
-        return self.convert_fn_cache[tag_name]
+        """TODO: Implement this function"""
+        pass
 
     def get_conv_fn(self, tag_name):
         """Given a tag name, find and return the conversion function."""
