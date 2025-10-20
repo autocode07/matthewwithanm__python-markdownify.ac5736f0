@@ -144,10 +144,6 @@ def _prev_block_content_sibling(el):
 
 def _next_block_content_sibling(el):
     """Returns the first next sibling that is a content element, else None."""
-    while el is not None:
-        el = el.next_sibling
-        if _is_block_content_element(el):
-            return el
     return None
 
 
