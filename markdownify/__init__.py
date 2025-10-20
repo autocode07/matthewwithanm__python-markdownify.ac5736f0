@@ -213,29 +213,8 @@ class MarkdownConverter(object):
         should_remove_inside = should_remove_whitespace_inside(node)
 
         def _can_ignore(el):
-            if isinstance(el, Tag):
-                # Tags are always processed.
-                return False
-            elif isinstance(el, (Comment, Doctype)):
-                # Comment and Doctype elements are always ignored.
-                # (subclasses of NavigableString, must test first)
-                return True
-            elif isinstance(el, NavigableString):
-                if six.text_type(el).strip() != '':
-                    # Non-whitespace text nodes are always processed.
-                    return False
-                elif should_remove_inside and (not el.previous_sibling or not el.next_sibling):
-                    # Inside block elements (excluding <pre>), ignore adjacent whitespace elements.
-                    return True
-                elif should_remove_whitespace_outside(el.previous_sibling) or should_remove_whitespace_outside(el.next_sibling):
-                    # Outside block elements (including <pre>), ignore adjacent whitespace elements.
-                    return True
-                else:
-                    return False
-            elif el is None:
-                return True
-            else:
-                raise ValueError('Unexpected element type: %s' % type(el))
+            """TODO: Implement this function"""
+            pass
 
         children_to_convert = [el for el in node.children if not _can_ignore(el)]
 
