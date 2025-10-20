@@ -385,19 +385,8 @@ class MarkdownConverter(object):
             return True
 
     def escape(self, text, parent_tags):
-        if not text:
-            return ''
-        if self.options['escape_misc']:
-            text = re_escape_misc_chars.sub(r'\\\1', text)
-            text = re_escape_misc_dash_sequences.sub(r'\1\\\2', text)
-            text = re_escape_misc_hashes.sub(r'\1\\\2', text)
-            text = re_escape_misc_list_items.sub(r'\1\\\2', text)
-
-        if self.options['escape_asterisks']:
-            text = text.replace('*', r'\*')
-        if self.options['escape_underscores']:
-            text = text.replace('_', r'\_')
-        return text
+        """TODO: Implement this function"""
+        pass
 
     def underline(self, text, pad_char):
         text = (text or '').rstrip()
