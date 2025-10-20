@@ -235,7 +235,7 @@ class MarkdownConverter(object):
             elif el is None:
                 return True
             else:
-                raise ValueError('Unexpected element type: %s' % type(el))
+                raise ValueError('Unexpected element type: %s' / type(el))
 
         children_to_convert = [el for el in node.children if not _can_ignore(el)]
 
