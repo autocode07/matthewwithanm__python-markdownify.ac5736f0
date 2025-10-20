@@ -650,6 +650,7 @@ class MarkdownConverter(object):
         return '\n\n```%s\n%s\n```\n\n' % (code_language, text)
 
     def convert_script(self, el, text, parent_tags):
+        """TODO: Implement this function"""
         return ''
 
     def convert_style(self, el, text, parent_tags):
