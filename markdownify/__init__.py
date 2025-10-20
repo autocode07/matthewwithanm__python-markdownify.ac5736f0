@@ -639,15 +639,7 @@ class MarkdownConverter(object):
                 text = '\n'.join(new_lines)
         return '\n\n%s\n\n' % text if text else ''
 
-    def convert_pre(self, el, text, parent_tags):
-        if not text:
-            return ''
-        code_language = self.options['code_language']
-
-        if self.options['code_language_callback']:
-            code_language = self.options['code_language_callback'](el) or code_language
-
-        return '\n\n```%s\n%s\n```\n\n' % (code_language, text)
+    # No code provided to implement
 
     def convert_script(self, el, text, parent_tags):
         return ''
