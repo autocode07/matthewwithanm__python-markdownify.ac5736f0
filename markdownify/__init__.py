@@ -563,18 +563,8 @@ class MarkdownConverter(object):
         return text
 
     def convert_list(self, el, text, parent_tags):
-
-        # Converting a list to inline is undefined.
-        # Ignoring inline conversion parents for list.
-
-        before_paragraph = False
-        next_sibling = _next_block_content_sibling(el)
-        if next_sibling and next_sibling.name not in ['ul', 'ol']:
-            before_paragraph = True
-        if 'li' in parent_tags:
-            # remove trailing newline if we're in a nested list
-            return '\n' + text.rstrip()
-        return '\n\n' + text + ('\n' if before_paragraph else '')
+        """TODO: Implement this function"""
+        pass
 
     convert_ul = convert_list
     convert_ol = convert_list
