@@ -135,10 +135,23 @@ def _is_block_content_element(el):
 
 def _prev_block_content_sibling(el):
     """Returns the first previous sibling that is a content element, else None."""
-    while el is not None:
-        el = el.previous_sibling
-        if _is_block_content_element(el):
-            return el
+    # Define what constitutes a content element
+    content_tags = {
+        'p', 'div', 'span', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 
+        'img', 'a', 'em', 'strong', 'b', 'i', 'u', 'blockquote', 
+        'pre', 'code', 'ul', 'ol', 'li', 'table', 'tr', 'td', 'th',
+        'article', 'section', 'header', 'footer', 'main', 'aside',
+        'figure', 'figcaption'
+    }
+    
+    # Iterate through previous siblings
+    current = el.previous_sibling
+    while current:
+        # Check if it's an element (not text/comment) and is a content element
+        if hasattr(current, 'name') and current.name and current.name.lower() in content_tags:
+            return current
+        current = current.previous_sibling
+    
     return None
 
 
